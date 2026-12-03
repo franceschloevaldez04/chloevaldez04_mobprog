@@ -3,7 +3,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatefulWidget {
+ImageProvider? _resolvePostImage(String path) {
+  final trimmed = path.trim();
+  if (trimmed.isEmpty) return null;
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return NetworkImage(trimmed);
+  }
+  return AssetImage(trimmed);
+}
+
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -12,8 +21,9 @@ class NewsfeedCard extends StatefulWidget {
   final bool hasprofileImage;
   final String postImage;
   final String profileImage;
+  final String avatarImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -23,15 +33,21 @@ class NewsfeedCard extends StatefulWidget {
     this.hasprofileImage = false,
     this.postImage = '',
     this.profileImage = '',
+    this.avatarImage = '',
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likesCount;
   bool _isLiked = false;
+
+  String get _effectiveAvatar =>
+      widget.profileImage.trim().isNotEmpty
+          ? widget.profileImage.trim()
+          : widget.avatarImage.trim();
 
   @override
   void initState() {
@@ -65,8 +81,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             Row(
               children: [
                 _UserAvatarWidget(
-                  hasProfileImage: widget.hasprofileImage,
-                  profileImage: widget.profileImage,
+                  hasProfileImage: widget.hasprofileImage || _effectiveAvatar.isNotEmpty,
+                  profileImage: _effectiveAvatar,
                   radius: 18.r,
                 ),
                 SizedBox(width: 10.w),
@@ -134,8 +150,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             Row(
               children: [
                 _UserAvatarWidget(
-                  hasProfileImage: widget.hasprofileImage,
-                  profileImage: widget.profileImage,
+                  hasProfileImage: widget.hasprofileImage || _effectiveAvatar.isNotEmpty,
+                  profileImage: _effectiveAvatar,
                   radius: 15.r,
                 ),
                 SizedBox(width: 8.w),
@@ -189,19 +205,41 @@ class _PostImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!hasImage || postImage.isEmpty) {
+    final provider = _resolvePostImage(postImage);
+    if (!hasImage || provider == null) {
       return const SizedBox.shrink();
     }
+
+    final isNetwork = postImage.trim().startsWith('http://') ||
+        postImage.trim().startsWith('https://');
 
     return Padding(
       padding: EdgeInsets.only(top: 10.h),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(6.r),
-        child: Image.asset(
-          postImage,
-          width: double.infinity,
-          fit: BoxFit.cover,
-        ),
+        child: isNetwork
+            ? Image.network(
+                postImage.trim(),
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  height: 160.h,
+                  color: Colors.grey[200],
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.broken_image, color: Colors.grey),
+                ),
+              )
+            : Image.asset(
+                postImage.trim(),
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  height: 160.h,
+                  color: Colors.grey[200],
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.broken_image, color: Colors.grey),
+                ),
+              ),
       ),
     );
   }
@@ -220,12 +258,16 @@ class _UserAvatarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasValidAsset = hasProfileImage && profileImage.isNotEmpty;
+    final provider = hasProfileImage ? _resolvePostImage(profileImage) : null;
 
     return CircleAvatar(
       radius: radius,
-      backgroundImage: hasValidAsset ? AssetImage(profileImage) : null,
-      child: !hasValidAsset ? Icon(Icons.person, size: radius) : null,
+      backgroundColor: Colors.grey[200],
+      backgroundImage: provider,
+      onBackgroundImageError: provider != null ? (_, __) {} : null,
+      child: provider == null
+          ? Icon(Icons.person, size: radius, color: Colors.black87)
+          : null,
     );
   }
 }

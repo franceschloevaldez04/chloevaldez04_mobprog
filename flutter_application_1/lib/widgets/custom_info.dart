@@ -2,27 +2,50 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
-class NotificationWidget extends StatelessWidget {
+ImageProvider? _resolveImageProvider(String imagePath) {
+  final trimmed = imagePath.trim();
+  if (trimmed.isEmpty) return null;
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    return NetworkImage(trimmed);
+  }
+  return AssetImage(trimmed);
+}
+
+class CustomInfo extends StatelessWidget {
   final String name;
   final String post;
   final String description;
+  final String avatarImage;
+  final IconData fallbackIcon;
 
-  const NotificationWidget({
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage = '',
+    this.fallbackIcon = Icons.info_outline,
   });
 
   @override
   Widget build(BuildContext context) {
+    final provider = _resolveImageProvider(avatarImage);
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(Icons.person, size: 22.sp, color: Colors.black87),
-          SizedBox(width: 14.w),
+          CircleAvatar(
+            radius: 20.r,
+            backgroundColor: Colors.grey[200],
+            backgroundImage: provider,
+            onBackgroundImageError: provider != null ? (_, __) {} : null,
+            child: provider == null
+                ? Icon(fallbackIcon, size: 20.sp, color: Colors.black87)
+                : null,
+          ),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +58,7 @@ class NotificationWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 CustomText(
-                  text: 'Post: $post',
+                  text: post,
                   fontSize: 13.sp,
                   color: Colors.black87,
                 ),
@@ -43,7 +66,7 @@ class NotificationWidget extends StatelessWidget {
                 CustomText(
                   text: description,
                   fontSize: 12.sp,
-                  color: Colors.black87,
+                  color: Colors.grey[700] ?? Colors.grey,
                   fontStyle: FontStyle.italic,
                 ),
               ],
