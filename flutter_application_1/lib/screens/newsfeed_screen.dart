@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_application_1/widgets/newsfeed_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
@@ -10,7 +10,8 @@ class NewsfeedScreen extends StatelessWidget {
       children: const [
         NewsfeedCard(
           userName: 'Berry Allen',
-          postContent: 'Just finished a 10k run! Feeling great and ready to take on the day. #Running #Fitness',
+          postContent:
+              'Just finished a 10k run! Feeling great and ready to take on the day. #Running #Fitness',
           date: '2 hours ago',
           numOfLikes: 1500,
           hasImage: true,
