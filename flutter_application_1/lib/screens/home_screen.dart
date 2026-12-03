@@ -1,7 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/newsfeed_screen.dart';
+import 'package:flutter_application_1/screens/notification_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -22,6 +23,23 @@ class _HomeScreenState extends State<HomeScreen> {
     _pageController.jumpToPage(value);
   }
 
+  String _getTitle() {
+    switch (_selectedIndex) {
+      case 0:
+        return 'Facebook';
+      case 1:
+        return 'Notifications';
+      default:
+        return 'Profile';
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _getTitle(),
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -38,7 +56,13 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          Center(
+            child: Text('Profile Screen (Coming Soon)'),
+          ),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -46,6 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
@@ -54,6 +79,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,

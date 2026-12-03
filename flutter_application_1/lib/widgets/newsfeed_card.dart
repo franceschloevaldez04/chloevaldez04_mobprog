@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
@@ -7,146 +7,178 @@ class NewsfeedCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
-  final int? numOfLikes;
-  final bool? hasImage;
+  final int numOfLikes;
+  final bool hasImage;
+  final bool hasprofileImage;
+  final String postImage;
+  final String profileImage;
 
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
-    this.numOfLikes,
-    this.hasImage, required String profileImage, required String postImage, required bool hasprofileImage,
+    required this.numOfLikes,
+    this.hasImage = false,
+    this.hasprofileImage = false,
+    this.postImage = '',
+    this.profileImage = '',
   });
 
   @override
   Widget build(BuildContext context) {
-    final screenUtilSp = ScreenUtil().setSp(10);
-    final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
-    final screenUtilIconSize = ScreenUtil().setSp(15);
-
     return Card(
-      margin: EdgeInsets.all(screenUtilSp),
+      margin: EdgeInsets.symmetric(vertical: 6.h),
+      color: Colors.white,
+      elevation: 1,
       child: Padding(
-        padding: EdgeInsets.all(screenUtilSp),
+        padding: EdgeInsets.all(12.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const Icon(Icons.person),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
+                CircleAvatar(
+                  radius: 18.r,
+                  backgroundImage: hasprofileImage && profileImage.isNotEmpty
+                      ? AssetImage(profileImage)
+                      : null,
+                  child: !(hasprofileImage && profileImage.isNotEmpty)
+                      ? const Icon(Icons.person)
+                      : null,
                 ),
-                const Spacer(),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: 14.sp,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: 12.sp,
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: 4.w),
+                          Icon(Icons.public, size: 13.sp, color: Colors.grey),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
                 const Icon(Icons.more_horiz),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
+            SizedBox(height: 10.h),
             CustomText(
               text: postContent,
-              fontSize: ScreenUtil().setSp(12),
+              fontSize: 14.sp,
               color: Colors.black,
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            if (hasImage == true)
-              const Image(image: AssetImage('assets/images/iron_man.jpg'))
-            else
-              const SizedBox.shrink(),
+            if (hasImage && postImage.isNotEmpty) ...[
+              SizedBox(height: 10.h),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6.r),
+                child: Image.asset(
+                  postImage,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ],
+            SizedBox(height: 10.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.thumb_up, color: fbPrimary),
-                  label: CustomText(
-                    text: numOfLikes.toString(),
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
+                Row(
+                  children: [
+                    Icon(Icons.thumb_up, size: 16.sp, color: fbPrimary),
+                    SizedBox(width: 5.w),
+                    CustomText(
+                      text: '$numOfLikes',
+                      fontSize: 13.sp,
+                      color: Colors.grey[700] ?? Colors.grey,
+                    ),
+                  ],
                 ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.comment, color: fbPrimary),
-                  label: CustomText(
-                    text: 'Comment',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.chat_bubble_outline,
+                      size: 16.sp,
+                      color: Colors.grey[700],
+                    ),
+                    SizedBox(width: 4.w),
+                    CustomText(
+                      text: 'Comment',
+                      fontSize: 13.sp,
+                      color: Colors.grey[700] ?? Colors.grey,
+                    ),
+                  ],
                 ),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.redo, color: fbPrimary),
-                  label: CustomText(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
-                  ),
+                Row(
+                  children: [
+                    Icon(Icons.share, size: 16.sp, color: fbPrimary),
+                    SizedBox(width: 4.w),
+                    CustomText(
+                      text: 'Share',
+                      fontSize: 13.sp,
+                      color: Colors.grey[700] ?? Colors.grey,
+                    ),
+                  ],
                 ),
               ],
             ),
+            const Divider(height: 18),
             Row(
               children: [
-                const Icon(Icons.person),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Container(
-                  padding: EdgeInsets.fromLTRB(
-                    ScreenUtil().setWidth(10),
-                    0,
-                    0,
-                    0,
-                  ),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(330),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(ScreenUtil().setSp(10)),
+                CircleAvatar(
+                  radius: 15.r,
+                  backgroundImage: hasprofileImage && profileImage.isNotEmpty
+                      ? AssetImage(profileImage)
+                      : null,
+                  child: !(hasprofileImage && profileImage.isNotEmpty)
+                      ? const Icon(Icons.person, size: 16)
+                      : null,
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 7.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(20.r),
+                    ),
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: 13.sp,
+                      color: Colors.grey[700] ?? Colors.grey,
                     ),
                   ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
-                  ),
+                ),
+                IconButton(
+                  onPressed: () {},
+                  icon: Icon(Icons.send, size: 20.sp, color: fbPrimary),
+                  constraints: const BoxConstraints(),
+                  padding: EdgeInsets.only(left: 8.w),
                 ),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: 8.h),
             CustomText(
               text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
+              fontSize: 13.sp,
               color: Colors.black,
+              fontWeight: FontWeight.w600,
             ),
           ],
         ),

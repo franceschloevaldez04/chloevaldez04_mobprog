@@ -26,7 +26,7 @@ class NewsfeedScreen extends StatelessWidget {
           hasImage: true,
           hasprofileImage: true,
           postImage: 'assets/images/spiderman.jpg',
-          profileImage: 'assets/images/Miles_Morales.jpg',
+          profileImage: 'assets/images/miles_morales.jpg',
         ),
       ],
     );
