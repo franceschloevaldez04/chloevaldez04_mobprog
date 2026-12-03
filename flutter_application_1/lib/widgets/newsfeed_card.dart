@@ -116,9 +116,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                   isLiked: _isLiked,
                   onPressed: _toggleLike,
                 ),
-                _CommentActionButton(
-                  onPressed: () {},
-                ),
+                _CommentActionButton(onPressed: () {}),
                 Row(
                   children: [
                     Icon(Icons.share, size: 16.sp, color: fbPrimary),
@@ -180,7 +178,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
   }
 }
 
-/// Enhancement 1: Dedicated widget for the post image area.
 class _PostImageWidget extends StatelessWidget {
   final bool hasImage;
   final String postImage;
@@ -210,7 +207,6 @@ class _PostImageWidget extends StatelessWidget {
   }
 }
 
-/// Enhancement 2: Avatar widget for user profile image.
 class _UserAvatarWidget extends StatelessWidget {
   final bool hasProfileImage;
   final String profileImage;
@@ -234,7 +230,6 @@ class _UserAvatarWidget extends StatelessWidget {
   }
 }
 
-/// Enhancement 3: Widget-based Like button showing number of likes.
 class _LikeActionButton extends StatelessWidget {
   final int likesCount;
   final bool isLiked;
@@ -272,7 +267,6 @@ class _LikeActionButton extends StatelessWidget {
   }
 }
 
-/// Enhancement 3: Widget-based Comment icon button.
 class _CommentActionButton extends StatelessWidget {
   final VoidCallback onPressed;
 
