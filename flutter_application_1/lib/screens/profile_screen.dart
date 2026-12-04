@@ -28,7 +28,7 @@ class ProfileScreen extends StatefulWidget {
     this.followersCount = '1.8K',
     this.followingCount = '420',
     this.coverImage = 'https://picsum.photos/seed/chloe_cover/800/400',
-    this.avatarImage = '',
+    this.avatarImage = 'assets/images/chloe.jpg',
   });
 
   @override
@@ -84,35 +84,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
           PostCard(
             userName: widget.fullName,
             postContent:
-                'Building responsive Flutter screens with reusable widgets and clean state.',
+                'Finally taking a break after a long week of coding and school activities.',
             date: 'Today at 10:30 AM',
             numOfLikes: 320,
             hasImage: true,
             hasprofileImage: true,
-            postImage: 'assets/images/walking.jpg',
+            postImage: 'assets/images/view.jpg',
             profileImage: widget.avatarImage,
           ),
           PostCard(
             userName: widget.fullName,
             postContent:
-                'Designing UI/UX prototypes and mobile layouts for coursework.',
+                'A little photo dump of the things that made my week better.',
             date: 'Yesterday at 3:45 PM',
             numOfLikes: 215,
             hasImage: true,
             hasprofileImage: true,
-            postImage: 'https://picsum.photos/seed/profile_post_2/800/450',
+            postImage: 'assets/images/sea.jpg',
             profileImage: widget.avatarImage,
           ),
           PostCard(
             userName: widget.fullName,
             postContent:
-                'Testing fallback avatars when an image field is left empty.',
+                'I need a vacation from my responsibilities. Just kidding, I love what I do!',
             date: '2 days ago at 1:15 PM',
             numOfLikes: 148,
             hasImage: false,
             hasprofileImage: false,
             postImage: '',
-            profileImage: '',
+            profileImage: 'assets/images/chloe.jpg',
           ),
         ],
       ),
@@ -125,22 +125,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: const [
         CustomInfo(
           name: 'Education',
-          post: 'BS Information Technology / Software Development Student',
-          description: 'Focuses on mobile apps, UI/UX design, and web development',
+          post: 'Bachelor of Science in Information Technology',
+          description: 'College student interested in technology and software development.',
           fallbackIcon: Icons.school,
         ),
         Divider(height: 1, color: Colors.black12),
         CustomInfo(
           name: 'Skills & Tools',
-          post: 'Flutter, Dart, HTML/CSS, Figma, Git & GitHub',
-          description: 'Builds responsive cross-platform interfaces and prototypes',
+          post: 'UI/UX Design, Figma, Wireframing, Prototyping',
+          description: 'Focused on creating clean, intuitive, and user-friendly designs with attention to layout and user experience.',
           fallbackIcon: Icons.code,
         ),
         Divider(height: 1, color: Colors.black12),
         CustomInfo(
           name: 'Location & Interests',
           post: 'Metro Manila, Philippines',
-          description: 'Enjoys UI/UX polish, structured notes, and clean code',
+          description: 'Watching Formula 1 and playing roblox games in my free time.',
           fallbackIcon: Icons.location_on,
         ),
       ],
@@ -149,12 +149,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _photos() {
     final photoSources = <String>[
-      'assets/images/walking.jpg',
-      'assets/images/berry.jpg',
-      'assets/images/spiderman.jpg',
-      'assets/images/miles_morales.jpg',
+      'assets/images/f1.jpg',
+      'assets/images/chloe.jpg',
+      'assets/images/sea.jpg',
+      'assets/images/view.jpg',
       'https://picsum.photos/seed/gallery1/400/400',
-      '',
+      'https://picsum.photos/seed/gallery2/400/400',
     ];
 
     return GridView.count(

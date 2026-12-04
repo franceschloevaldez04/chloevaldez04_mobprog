@@ -32,13 +32,13 @@ class NewsfeedScreen extends StatelessWidget {
         PostCard(
           userName: 'Frances Chloe Valdez',
           postContent:
-              'Testing hybrid asset + network image handling and fallback states.',
+              'Me if I were an F1 driver 🏎️ #F1 #Racing #Dreams',
           date: 'Just now',
           numOfLikes: 240,
           hasImage: true,
           hasprofileImage: true,
-          postImage: 'https://picsum.photos/seed/newsfeed_post/800/450',
-          profileImage: '',
+          postImage: 'assets/images/f1.jpg',
+          profileImage: 'assets/images/chloe.jpg',
         ),
       ],
     );
