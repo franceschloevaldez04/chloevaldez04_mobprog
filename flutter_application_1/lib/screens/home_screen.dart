@@ -31,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 1:
         return 'Notifications';
       default:
-        return 'Profile';
+        return 'Frances Chloe Valdez';
     }
   }
 
@@ -78,10 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
