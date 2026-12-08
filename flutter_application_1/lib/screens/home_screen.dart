@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/newsfeed_screen.dart';
+import 'package:flutter_application_1/screens/notification_screen.dart';
+import 'package:flutter_application_1/screens/profile_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -22,6 +24,17 @@ class _HomeScreenState extends State<HomeScreen> {
     _pageController.jumpToPage(value);
   }
 
+  String _getTitle() {
+    switch (_selectedIndex) {
+      case 0:
+        return 'Facebook';
+      case 1:
+        return 'Notifications';
+      default:
+        return 'Frances Chloe Valdez';
+    }
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -35,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _getTitle(),
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontWeight: FontWeight.w700,
@@ -45,6 +58,8 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -63,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,

@@ -11,6 +11,8 @@ class CustomText extends StatelessWidget {
     this.letterSpacing = 0,
     this.fontFamily,
     this.fontStyle = FontStyle.normal,
+    this.maxLines,
+    this.overflow,
   });
 
   final String text;
@@ -20,12 +22,16 @@ class CustomText extends StatelessWidget {
   final TextAlign textAlign;
   final String? fontFamily;
   final FontStyle fontStyle;
+  final int? maxLines;
+  final TextOverflow? overflow;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
       textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow,
       style: TextStyle(
         fontSize: fontSize,
         color: color,
